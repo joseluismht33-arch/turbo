@@ -1,0 +1,147 @@
+-- Script para o Hub "AvenLG" no estilo Rayfield Delta, combinando vários hubs populares
+
+local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+-- Funções de teleporte, ajustes e manipulação de elementos
+local function TeleportPlayerToLocation(player, location)
+    if location then
+        player.Character:SetPrimaryPartCFrame(location.CFrame)
+    end
+end
+
+local function GiveToolToPlayer(player, toolName)
+    local tool = ReplicatedStorage:FindFirstChild(toolName)
+    if tool then
+        local clonedTool = tool:Clone()
+        clonedTool.Parent = player.Backpack
+    else
+        print("Ferramenta não encontrada: " .. toolName)
+    end
+end
+
+local function ChangeAppearance(player, outfitName)
+    local character = player.Character
+    if character then
+        local outfit = ReplicatedStorage:FindFirstChild(outfitName)
+        if outfit then
+            -- Aplica a roupa ou visual personalizado ao jogador
+            -- Isso é um exemplo, você deve adaptar para sua lógica de customização
+            character:FindFirstChild("Humanoid").BodyColors = outfit.BodyColors
+        else
+            print("Roupão não encontrado: " .. outfitName)
+        end
+    end
+end
+
+-- Funções de ativação de hacks / mods (exemplo fictício)
+local function ActivateSpeedHack(player, speedMultiplier)
+    local character = player.Character
+    if character then
+        local humanoid = character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.WalkSpeed = humanoid.WalkSpeed * speedMultiplier
+        end
+    end
+end
+
+local function ActivateFlyHack(player)
+    local character = player.Character
+    if character then
+        -- Implementa a habilidade de voar, exemplo básico
+        local humanoid = character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid.PlatformStand = true
+            character:MoveTo(character.Position + Vector3.new(0, 50, 0))
+        end
+    end
+end
+
+-- Criação do Menu de Hubs
+local function CreateMenu()
+    local gui = Instance.new("ScreenGui")
+    gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+
+    local frame = Instance.new("Frame")
+    frame.Size = UDim2.new(0, 300, 0, 500)
+    frame.Position = UDim2.new(0, 10, 0, 10)
+    frame.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+    frame.Parent = gui
+
+    -- Título do Hub
+    local titleLabel = Instance.new("TextLabel")
+    titleLabel.Text = "AvenLG - Hub"
+    titleLabel.Size = UDim2.new(0, 280, 0, 40)
+    titleLabel.Position = UDim2.new(0, 10, 0, 10)
+    titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    titleLabel.TextScaled = true
+    titleLabel.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    titleLabel.Parent = frame
+
+    -- Categoria do Hub
+    local categoryLabel = Instance.new("TextLabel")
+    categoryLabel.Text = "Categoria: Mods e Ferramentas"
+    categoryLabel.Size = UDim2.new(0, 280, 0, 30)
+    categoryLabel.Position = UDim2.new(0, 10, 0, 50)
+    categoryLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+    categoryLabel.TextScaled = true
+    categoryLabel.BackgroundTransparency = 1
+    categoryLabel.Parent = frame
+
+    -- Teleporte
+    local teleportButton = Instance.new("TextButton")
+    teleportButton.Text = "Teleporte para Local"
+    teleportButton.Size = UDim2.new(0, 280, 0, 50)
+    teleportButton.Position = UDim2.new(0, 10, 0, 90)
+    teleportButton.Parent = frame
+    teleportButton.MouseButton1Click:Connect(function()
+        local location = Workspace:FindFirstChild("TeleportLocation") -- Alterar com o nome correto
+        if location then
+            TeleportPlayerToLocation(Players.LocalPlayer, location)
+        end
+    end)
+
+    -- Ferramentas
+    local toolButton = Instance.new("TextButton")
+    toolButton.Text = "Dar Ferramenta"
+    toolButton.Size = UDim2.new(0, 280, 0, 50)
+    toolButton.Position = UDim2.new(0, 10, 0, 150)
+    toolButton.Parent = frame
+    toolButton.MouseButton1Click:Connect(function()
+        GiveToolToPlayer(Players.LocalPlayer, "ExemploDeFerramenta") -- Alterar com o nome da ferramenta
+    end)
+
+    -- Modificação de aparência
+    local appearanceButton = Instance.new("TextButton")
+    appearanceButton.Text = "Alterar Aparência"
+    appearanceButton.Size = UDim2.new(0, 280, 0, 50)
+    appearanceButton.Position = UDim2.new(0, 10, 0, 210)
+    appearanceButton.Parent = frame
+    appearanceButton.MouseButton1Click:Connect(function()
+        ChangeAppearance(Players.LocalPlayer, "ExemploDeOutfit") -- Alterar com o nome do outfit
+    end)
+
+    -- Speedhack
+    local speedHackButton = Instance.new("TextButton")
+    speedHackButton.Text = "Ativar SpeedHack"
+    speedHackButton.Size = UDim2.new(0, 280, 0, 50)
+    speedHackButton.Position = UDim2.new(0, 10, 0, 270)
+    speedHackButton.Parent = frame
+    speedHackButton.MouseButton1Click:Connect(function()
+        ActivateSpeedHack(Players.LocalPlayer, 2) -- Exemplo de multiplicador de velocidade
+    end)
+
+    -- Flyhack
+    local flyHackButton = Instance.new("TextButton")
+    flyHackButton.Text = "Ativar FlyHack"
+    flyHackButton.Size = UDim2.new(0, 280, 0, 50)
+    flyHackButton.Position = UDim2.new(0, 10, 0, 330)
+    flyHackButton.Parent = frame
+    flyHackButton.MouseButton1Click:Connect(function()
+        ActivateFlyHack(Players.LocalPlayer)
+    end)
+end
+
+-- Inicia o menu ao carregar
+CreateMenu()
